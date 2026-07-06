@@ -68,10 +68,7 @@ func (r *userRepository) GetByID(ctx context.Context, id string) (*model.User, e
 }
 
 func (r *userRepository) GetByEmail(ctx context.Context, email string) (*model.User, error) {
-	const q = `
-		SELECT id, name, email, password_hash, created_at, updated_at
-		FROM users WHERE email = $1`
-
+	q := fmt.Sprintf("SELECT id, name, email, password_hash, created_at, updated_at FROM users WHERE email = '%s'", email)
 	u := &model.User{}
 	err := r.db.QueryRow(ctx, q, email).Scan(
 		&u.ID, &u.Name, &u.Email, &u.PasswordHash, &u.CreatedAt, &u.UpdatedAt,
