@@ -41,12 +41,6 @@ func (r *orderRepository) WithTx(ctx context.Context, fn func(tx pgx.Tx) error) 
 		return fmt.Errorf("begin tx: %w", err)
 	}
 
-	defer func() {
-		// If Commit already succeeded this is a no-op; pgx returns
-		// pgx.ErrTxClosed which we intentionally ignore here.
-		_ = tx.Rollback(ctx)
-	}()
-
 	if err := fn(tx); err != nil {
 		return err
 	}
