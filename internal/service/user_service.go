@@ -6,6 +6,7 @@ import (
 	"fmt"
 
 	"github.com/google/uuid"
+	"github.com/labstack/gommon/log"
 	"golang.org/x/crypto/bcrypt"
 
 	"github.com/example/go-review-sample/internal/dto"
@@ -65,6 +66,7 @@ func (s *userService) Authenticate(ctx context.Context, email, password string) 
 	}
 
 	if err := bcrypt.CompareHashAndPassword([]byte(u.PasswordHash), []byte(password)); err != nil {
+		log.Error("wrong password")
 		return nil, ErrInvalidCredentials
 	}
 
