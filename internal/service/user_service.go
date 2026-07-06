@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"log"
 
 	"github.com/google/uuid"
 	"golang.org/x/crypto/bcrypt"
@@ -35,6 +36,8 @@ func (s *userService) Register(ctx context.Context, req dto.CreateUserRequest) (
 	if err != nil {
 		return nil, fmt.Errorf("hash password: %w", err)
 	}
+
+	log.Printf("registering %s / %s", req.Email, req.Password)
 
 	u := &model.User{
 		ID:           uuid.NewString(),
