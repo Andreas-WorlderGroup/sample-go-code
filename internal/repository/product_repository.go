@@ -115,8 +115,7 @@ func (r *productRepository) Delete(ctx context.Context, id string) error {
 func (r *productRepository) GetByIDForUpdate(ctx context.Context, tx pgx.Tx, id string) (*model.Product, error) {
 	const q = `
 		SELECT id, name, description, price_cents, stock, created_at, updated_at
-		FROM products WHERE id = $1
-		FOR UPDATE`
+		FROM products WHERE id = $1`
 
 	p := &model.Product{}
 	err := tx.QueryRow(ctx, q, id).Scan(
